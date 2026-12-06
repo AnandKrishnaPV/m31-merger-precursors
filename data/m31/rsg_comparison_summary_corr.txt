@@ -1,0 +1,19 @@
+RSGs in ellipse: 5403; matched to AllWISE within 1.5": 715; >=14 visits in W1 and W2: 517
+w1: candidate delta -0.564, rho -0.729; RSGs with delta <= candidate: 1; median |delta| 0.045, 95th pct |delta| 0.164
+w2: candidate delta -0.751, rho -0.967; RSGs with delta <= candidate: 1; median |delta| 0.077, 95th pct |delta| 0.241
+RSGs brightening >=0.5 mag in both bands: 1
+  of which rho <= -0.7 in both: 1
+RSGs passing the full stage-1 slow-riser cut: 1 (J004648.83+420418.2)
+RSGs fading >=0.5 mag in both bands with rho >= +0.7 in both: 0
+Ten RSGs with the largest W1+W2 brightening:
+        designation                         main_id  w1mpro  w1_delta  w2_delta  w1_rho  w2_rho  w1_resid_rms  slow_riser
+J004648.83+420418.2         2MASS J00464882+4204181  12.933    -0.564    -0.751  -0.729  -0.967         0.135        True
+J004450.88+412924.4          D31 J004450.8+412924.1  13.157    -0.306    -0.448  -0.717  -0.782         0.188       False
+J004020.33+404538.8 [RJY2021] J010.084886+40.760860  14.238    -0.331    -0.298  -0.332  -0.369         0.271       False
+J004712.71+421242.8 [RJY2021] J011.803244+42.211996  15.328    -0.198    -0.306  -0.226  -0.612         0.169       False
+J004712.60+415331.2 [RJY2021] J011.802549+41.892071  14.888    -0.323    -0.169  -0.135  -0.277         0.296       False
+J004523.88+414246.0         2MASS J00452388+4142461  12.876    -0.250    -0.196  -0.530  -0.510         0.178       False
+J003853.62+404521.7         2MASS J00385362+4045220  14.964    -0.037    -0.402  -0.180  -0.429         0.053       False
+J003910.56+402545.4         2MASS J00391055+4025454  13.306    -0.275    -0.163  -0.494  -0.455         0.113       False
+J004039.83+402429.6         2MASS J00403996+4024299  15.229    -0.029    -0.407  -0.086  -0.168         0.126       False
+J004233.22+405916.7        LGGS J004233.23+405917.0  13.776    -0.126    -0.225  -0.168  -0.414         0.084       False

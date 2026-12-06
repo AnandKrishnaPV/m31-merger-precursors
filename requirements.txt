@@ -1,0 +1,9 @@
+astropy
+astropy-healpix
+dust_extinction
+matplotlib
+numpy
+pandas
+pyarrow
+requests
+scipy

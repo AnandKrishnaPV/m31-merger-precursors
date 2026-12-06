@@ -1,0 +1,2 @@
+source_id,ra,dec,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,phot_g_mean_flux_over_error,phot_bp_mean_flux_over_error,phot_rp_mean_flux_over_error,phot_bp_rp_excess_factor,phot_variable_flag,ruwe
+375318156704165760,11.70346019668,42.07170797084,18.079956,20.159006,16.75587,101.22744,12.72034,35.47057,1.532,VARIABLE,1.044

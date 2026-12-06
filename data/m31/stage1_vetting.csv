@@ -1,0 +1,6 @@
+designation,ra,dec,w1_minus_w2,passes_uncorrected,passes_corrected,classification,evidence
+J003848.64+404608.1,9.70268,40.76894,0.28,yes,yes,known LRN precursor (AT 2025abao),"0.65"" from AT 2025abao position (Reguitti et al. 2026); Gaia DR3 381143133083759232 star"
+J004648.83+420418.2,11.70346,42.07174,0.135,yes,yes,M31 red supergiant (candidate),"Gaia DR3 375318156704165760 DSC star prob 1.0, parallax 0.021+-0.16 mas; Ren et al. 2021 RSG; SIMBAD s?r/LP*"
+J004216.11+401935.9,10.56715,40.32665,0.847,yes,yes,background AGN,"Gaia DR3 369120145234465024 DSC quasar prob 1.0; W1-W2 >= 0.8"
+J003840.83+404447.0,9.67013,40.74639,0.874,no,yes,probable background AGN,"Hard X-ray source XMMM31 J003840.7+404447 at 0.9"" (Stiele et al. 2011; SIMBAD RX J003846.8+404437); W1-W2 >= 0.8; Gaia DR3 381143060069482496 G=20.0 BP-RP=0.73 (DSC star prob 0.99)"
+J004052.61+413227.6,10.21921,41.54100,1.04,no,yes,background AGN,"Gaia DR3 381330011408893312 DSC quasar prob 1.0; X-ray source USNO-B1.0 1315-00012139 in SIMBAD; W1-W2 >= 0.8"

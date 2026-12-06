@@ -1,0 +1,39 @@
+{
+ "name": "AT2019zhd",
+ "ra": 10.157938,
+ "dec": 40.581347,
+ "wise_radius_arcsec": 3.0,
+ "ztf_radius_arcsec": 1.5,
+ "nb_max": 2,
+ "outburst_mjd": 58831.1,
+ "neowise_n_raw": 4,
+ "allwise_mep_n_raw": 0,
+ "neowise_n_pass_shared_cuts": 4,
+ "neowise_fail_counts": {},
+ "neowise_median_sep_arcsec": 2.5353166616146208,
+ "neowise_nb_counts": {
+  "1": 4
+ },
+ "allwise_mep_n_pass_shared_cuts": 0,
+ "allwise_mep_fail_counts": {},
+ "neowise_allwise_cntr_counts": {
+  "-1": 4
+ },
+ "allwise_neighbours_radius_arcsec": 10.0,
+ "allwise_neighbours": [],
+ "ztf_g_n_raw": 5,
+ "ztf_g_mjd_range": [
+  58723.4305093,
+  59839.3871181
+ ],
+ "ztf_r_n_raw": 162,
+ "ztf_r_mjd_range": [
+  58289.4714352,
+  60949.2835532
+ ],
+ "ztf_i_n_raw": 85,
+ "ztf_i_mjd_range": [
+  58333.4227778,
+  60577.2902199
+ ]
+}

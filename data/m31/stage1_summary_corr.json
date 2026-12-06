@@ -1,0 +1,32 @@
+{
+  "n_detections": 7038267,
+  "n_sources_with_lc": 38687,
+  "n_sources_w1w2_min_visits": 20311,
+  "n_candidates": 5,
+  "thresholds": {
+    "DELTA_MIN": 0.3,
+    "RHO_MIN": 0.7,
+    "RMS_FRAC": 0.3,
+    "MIN_VISITS": 14,
+    "slope_sigma": -5
+  },
+  "bao_allwise_cntr": 98140801351028317,
+  "bao_sep_arcsec": 0.6527533216377751,
+  "bao_metrics": [
+    {
+      "cntr": 98140801351028317,
+      "designation": "J003848.64+404608.1",
+      "w1_n_visits": 22.0,
+      "w1_delta": -0.9588125,
+      "w1_slope": -0.1426962401,
+      "w1_rho": -0.9424054207,
+      "w1_resid_rms": 0.1593147684,
+      "w2_n_visits": 22.0,
+      "w2_delta": -0.971875,
+      "w2_slope": -0.1190211743,
+      "w2_rho": -0.9277244495,
+      "w2_resid_rms": 0.1342755843,
+      "slow_riser": true
+    }
+  ]
+}

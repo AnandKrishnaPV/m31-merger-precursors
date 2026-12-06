@@ -1,0 +1,27 @@
+{
+ "name": "M31LRN2015",
+ "ra": 10.533292,
+ "dec": 40.916972,
+ "wise_radius_arcsec": 3.0,
+ "ztf_radius_arcsec": 1.5,
+ "nb_max": 2,
+ "outburst_mjd": 57035.63,
+ "neowise_n_raw": 13,
+ "allwise_mep_n_raw": 0,
+ "neowise_n_pass_shared_cuts": 13,
+ "neowise_fail_counts": {},
+ "neowise_median_sep_arcsec": 1.132216465964125,
+ "neowise_nb_counts": {
+  "1": 13
+ },
+ "allwise_mep_n_pass_shared_cuts": 0,
+ "allwise_mep_fail_counts": {},
+ "neowise_allwise_cntr_counts": {
+  "-1": 13
+ },
+ "allwise_neighbours_radius_arcsec": 10.0,
+ "allwise_neighbours": [],
+ "ztf_g_n_raw": 0,
+ "ztf_r_n_raw": 0,
+ "ztf_i_n_raw": 0
+}

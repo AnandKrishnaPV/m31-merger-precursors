@@ -1,0 +1,54 @@
+{
+  "drift_offset_range": {
+    "W1": [
+      -0.026,
+      0.034
+    ],
+    "W2": [
+      -0.029,
+      0.063
+    ]
+  },
+  "drift_calibration_range": {
+    "W1": "8-15 mag",
+    "W2": "8-14 mag",
+    "min_sources_per_bin": 200,
+    "ensemble_min_visits": 18
+  },
+  "survivors_uncorrected": 3,
+  "survivors_corrected": 5,
+  "survivors_corrected_breakdown": "AT 2025abao, RSG J004648.83+420418.2, 3 background AGN (see stage1_vetting.csv)",
+  "candidate": {
+    "w1_delta": -0.564,
+    "w2_delta": -0.751,
+    "w1_rho": -0.729,
+    "w2_rho": -0.967,
+    "w1_slope": -0.058,
+    "w2_slope": -0.073,
+    "w1_resid_rms": 0.135,
+    "w2_resid_rms": 0.106
+  },
+  "bao": {
+    "w1_delta": -0.959,
+    "w2_delta": -0.972,
+    "w1_rho": -0.942,
+    "w2_rho": -0.928,
+    "w1_slope": -0.143,
+    "w2_slope": -0.119,
+    "w1_resid_rms": 0.159,
+    "w2_resid_rms": 0.134
+  },
+  "rsg": {
+    "n_ellipse": 5403,
+    "n_matched": 715,
+    "n_full": 517,
+    "w1_median_abs_delta": 0.045,
+    "w1_p95_abs_delta": 0.164,
+    "w2_median_abs_delta": 0.077,
+    "w2_p95_abs_delta": 0.241,
+    "n_brighten_0p5_both": 1,
+    "n_pass_cut": 1,
+    "w1_median_delta_signed": 0.005,
+    "w2_median_delta_signed": -0.021
+  }
+}

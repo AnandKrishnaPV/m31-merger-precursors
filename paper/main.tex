@@ -1,0 +1,291 @@
+\documentclass[twocolumn]{aastex631}
+
+\usepackage{xcolor}
+% NEOWISE values are drift-corrected (scripts/drift_correction.py); data/m31/corrected_numbers.json.
+
+\shorttitle{Mid-IR brightening and dust dimming of an M31 RSG}
+\shortauthors{Krishna P V}
+
+\begin{document}
+
+\title{A decade-long mid-infrared brightening and optical dust dimming of a luminous red supergiant in M31: a blind NEOWISE search for stellar-merger precursors}
+
+\author[0009-0000-3166-3462]{Anand Krishna P V}
+\affiliation{Government Polytechnic, Pillaripattu, Andhra Pradesh, India}
+
+\begin{abstract}
+Luminous red novae (LRNe) mark common-envelope ejection in merging binaries. The M31 nova AT~2025abao brightened by $\sim1$\,mag in the mid-infrared (mid-IR) over the decade before outburst, so archival WISE data can reveal precursors. We searched NEOWISE-R photometry (2013 December to 2024 August) across M31 for slow, monotonic risers in W1 and W2 with thresholds fixed beforehand. After correcting zero-point drift up to 0.06\,mag, 5 of 20,311 sources with $\ge14$ visits in both bands passed: the AT~2025abao progenitor ($\Delta W1=-0.96$\,mag, $\Delta W2=-0.97$\,mag), three background AGN, and WISEA J004648.83+420418.2, an M31 red supergiant (RSG) candidate ($\log L/L_\odot\approx5.1$--5.4) with high dust mass loss. It brightened by 0.7--0.8\,mag in W1 and W2 over 2014--2020, then levelled off and reddened in W1$-$W2. In ZTF it faded by 1.4\,mag in $r$ and 0.9\,mag in $i$ in 2022--2024 and recovered to $r=17.9$ from 2025 to 2026 May. The dip is chromatic ($\Delta r/\Delta i=1.75\pm0.04$), steeper than interstellar extinction, while the W1/W2 colour temperature fell from $\sim3600$\,K to 1900\,K and the emitting radius nearly doubled; the recovery is colourless in $g-r$. Injection tests recover $>50\%$ of 6--10\,yr rises of $\gtrsim0.4$\,mag at W1\,$\lesssim14$. None of 516 other M31 RSGs rose by $\ge0.5$\,mag in both bands. Optical spectroscopy, new HST imaging and JWST spectroscopy can separate an RSG dust episode from binary mass loss. This star is a candidate, not a confirmed precursor.
+\end{abstract}
+
+\keywords{Red supergiant stars --- Andromeda Galaxy --- Common envelope evolution --- Infrared astronomy --- Circumstellar dust --- Time domain astronomy}
+
+\section{Introduction} \label{sec:intro}
+
+Luminous red novae are optical transients with peak absolute magnitudes between those of classical novae and supernovae, red colours at late times, and dusty remnants. They are interpreted as the outcome of common-envelope (CE) evolution, in which a binary companion plunges into the envelope of a giant and the envelope is partly ejected \citep{Tylenda2011,Pastorello2019,KaminskiBlagorodnova2026}. Using the ZTF Census of the Local Universe, \citet{Karambelkar2023} measured a volumetric LRN rate of $7.8^{+6.5}_{-3.7}\times10^{-5}$\,Mpc$^{-3}$\,yr$^{-1}$ for $-16<M_r<-11$.
+
+Several LRN progenitors brightened before the dynamical event, over times that range from months to about a decade (Table~\ref{tab:precursors}). The longest and best sampled case is the M31 nova AT~2025abao (hereafter Bao). \citet{Karambelkar2025} found its progenitor, an asymptotic giant branch (AGB) star of $7\pm2\,M_\odot$, brightening in WINTER near-IR and NEOWISE data before the outburst, with W1 and W2 rising by about 1\,mag over about 10\,yr. The outburst reached $M_r=-10.2$ in 2025 November \citep{Reguitti2026Bao}. \citet{Karambelkar2026Nature} model the event as the inspiral of a companion inside a common envelope, and \citet{Chen2026} model the 8-yr IR precursor as a companion moving through the wind of the AGB star.
+
+However, no search has looked for slowly brightening sources in the mid-IR across a whole galaxy, so it is not known how often a Bao-like precursor occurs or what else produces the same signal. Here we search the M31 disk for slow, monotonic mid-IR risers in NEOWISE catalogue photometry, with selection thresholds fixed before the search. Section~\ref{sec:related} reviews earlier work, Section~\ref{sec:data} describes the data and selection, Section~\ref{sec:results} gives the results, including one red supergiant with an unusual light curve, and Section~\ref{sec:discussion} discusses its interpretation.
+
+\section{Related work} \label{sec:related}
+
+\subsection{Precursors of individual red novae}
+
+Table~\ref{tab:precursors} lists the LRNe with a published precursor, or a published search for one. The Galactic merger V1309~Sco rose for several years in OGLE data before its 2008 outburst \citep{Tylenda2011,KaminskiBlagorodnova2026}. In nearby galaxies, optical precursors were measured for M101~OT2015-1, about 1.5\,mag in $r$ over about 5.5\,yr \citep{Blagorodnova2017}; M31-LRN-2015, about 3\,mag over 2\,yr \citep{Blagorodnova2020}; AT~2019zhd, over about 5 months \citep{Pastorello2021}; and AT~2021blu, 0.15--0.5\,mag from about 2016 \citep{Pastorello2023}. \citet{Pastorello2019} noted slow pre-eruption brightening for the progenitors of NGC~4490-OT2011, M101~OT2015-1 and SNhunt248.
+
+Infrared precursors are rarer in the literature. \citet{Reguitti2026IR} measured NEOWISE and Spitzer photometry for nine extragalactic LRNe. They found a Spitzer [3.6] rise for AT~2020hat in the months before outburst and a WISE detection of M101~OT2015-1 during its optical rise. For AT~2018bwo, a yellow supergiant progenitor was found in HST data but no pre-outburst source was detected in Spitzer or WISE, and binary models favour stable mass transfer at $-2.4<\log(\dot{M}/M_\odot\,{\rm yr^{-1}})<-1.2$ for about a decade before the dynamical phase \citep{Blagorodnova2021}. Bao is the only LRN with a mid-IR light curve covering the full decade before outburst \citep{Karambelkar2025}.
+
+The durations in Table~\ref{tab:precursors} span more than an order of magnitude. Short optical precursors, such as that of AT~2019zhd, cannot be found in data with six-month cadence. Long ones, such as those of Bao and M101~OT2015-1, last for most of the NEOWISE survey. A search of the full NEOWISE baseline is therefore sensitive mainly to the long-duration end of the distribution.
+
+\begin{table*}
+\centering
+\caption{Luminous red novae with a published precursor or precursor search, ordered by outburst date}
+\label{tab:precursors}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllllll}
+\hline\hline
+Object & Host & Outburst & Progenitor & Precursor data & Duration & Reference \\
+\hline
+V1309 Sco & Milky Way & 2008 & contact binary & optical (OGLE) & several yr & \citet{Tylenda2011} \\
+M31-LRN-2015 & M31 & 2015 Jan & subgiant, 3--5.5\,$M_\odot$ & $R$, $g$ & $\approx$2\,yr ($\approx$3\,mag) & \citet{Blagorodnova2020} \\
+M101 OT2015-1 & M101 & 2015 Feb & YSG, $18\pm1\,M_\odot$ & $r$; WISE & $\approx$5.5\,yr ($\approx$1.5\,mag) & \citet{Blagorodnova2017,Reguitti2026IR} \\
+AT 2018bwo & NGC 45 & 2018 & YSG, 12--16\,$M_\odot$ & Spitzer, WISE & not detected$^a$ & \citet{Blagorodnova2021} \\
+AT 2019zhd & M31 & 2020 Feb & \ldots & $g$, $r$, $i$ & $\approx$5 months & \citet{Pastorello2021} \\
+AT 2020hat & NGC 5068 & 2020 Apr & K giant, $<8\,M_\odot$ & Spitzer [3.6] & months & \citet{Reguitti2026IR} \\
+AT 2021blu & UGC 5829 & 2021 Feb & yellow star, $14^{+4}_{-1}\,M_\odot$ & $g$, $r$, $i$, $z$ & $\approx$5\,yr (0.15--0.5\,mag) & \citet{Pastorello2023} \\
+AT 2025abao & M31 & 2025 Nov & AGB, $7\pm2\,M_\odot$ & NIR, W1, W2, optical & $\approx$10\,yr ($\approx$1\,mag) & \citet{Karambelkar2025,Reguitti2026Bao} \\
+\hline
+\end{tabular}}
+\par\smallskip\raggedright\footnotesize
+Note. Duration is the time from the first detected brightening to the outburst, with the amplitude in parentheses where published. YSG: yellow supergiant. ``\ldots'': not given in the cited work. $^a$No pre-outburst IR source detected; binary models favour about a decade of stable mass transfer.
+\end{table*}
+
+\subsection{Searches for progenitors and precursors}
+
+Systematic searches have so far selected progenitors in the optical (Table~\ref{tab:searches}). \citet{Addison2022} modelled about $5.4\times10^4$ Galactic Hertzsprung-gap stars from Gaia DR2 and searched their ZTF light curves for slow brightening. Of 21 candidates followed up, 16 showed H$\alpha$ emission, and many are probably mass-transferring binaries with dusty disks. \citet{Tranin2025} selected 154,494 yellow supergiant candidates of 3--20\,$M_\odot$ in HST imaging of 369 galaxies within 20\,Mpc and found 12 precursor candidates in ZTF and MeerLICHT/BlackGEM data. \citet{GarciaMoreno2026} selected 67 Galactic mass-transfer candidates using Gaia XP Balmer emission, a static WISE excess and Gaia variability.
+
+These selections target yellow, Hertzsprung-gap progenitors. Bao's progenitor was an AGB star and falls outside them \citep{Reguitti2026Bao}. A mid-IR selection does not depend on the progenitor's spectral type, but it admits other dusty variables. The Spitzer progenitor of the intermediate-luminosity red transient AT~2019abn brightened before its outburst \citep{Jencson2019}, so an IR rise alone does not identify a merger.
+
+\begin{table*}
+\centering
+\caption{Searches for luminous red nova progenitors, precursors and infrared transients}
+\label{tab:searches}
+\resizebox{\textwidth}{!}{\begin{tabular}{llllll}
+\hline\hline
+Study & Region & Data & Selection & Result & Slow mid-IR risers \\
+\hline
+\citet{Addison2022} & Milky Way & Gaia DR2, ZTF & HG stars, slow optical rise & 21 candidates & not selected \\
+\citet{Jencson2019SPIRITS} & galaxies $<35$\,Mpc & Spitzer, 2014--2018 & IR outbursts, $M_{\rm IR}<-14$ & 9 transients & not selected \\
+\citet{Tranin2025} & 369 galaxies $<20$\,Mpc & HST, ZTF, BlackGEM & YSG candidates & 12 candidates & not selected \\
+\citet{GarciaMoreno2026} & Milky Way & Gaia XP, WISE & H$\alpha$, static IR excess & 67 candidates & not selected \\
+\citet{De2024} & M31, M33 & unWISE difference images & new rise, no prior variability & M31-2014-DS1 & excluded$^a$ \\
+\citet{Karambelkar2025} & M31 & NEOWISE, WINTER & comparison with Bao & none comparable$^b$ & partly \\
+This work & M31 disk & NEOWISE-R single exposures & monotonic W1 and W2 rise & Bao, J0046 & selected \\
+\hline
+\end{tabular}}
+\par\smallskip\raggedright\footnotesize
+Note. HG: Hertzsprung gap. YSG: yellow supergiant. $^a$Sources varying in 2010--2011 were removed. $^b$Stated without a completeness estimate.
+\end{table*}
+
+\subsection{Mid-infrared surveys of M31}
+
+Two earlier studies searched M31 in NEOWISE data. \citet{De2024} ran difference imaging on unWISE time-resolved coadds within 4\,deg of the M31 and M33 nuclei. They required a brightening relative to the 2010--2011 reference with no earlier variability, at least two consecutive detections, no Gaia foreground counterpart and a peak mid-IR luminosity above about $10^{37}$\,erg\,s$^{-1}$, and found the disappearing supergiant M31-2014-DS1. Its nature is still debated: \citet{De2024} interpret it as a failed supernova, and \citet{Beasor2026} consider a merger plausible. The no-prior-variability requirement removes most evolved stars, including the candidate discussed here. \citet{Karambelkar2025} reported that the NEOWISE M31 transient database held no events comparable to Bao, without a completeness estimate. The WISE Transients Project release \citep{De2026WTP} will make alerts and forced photometry public, but it was not yet queryable at IRSA at the time of writing.
+
+\subsection{Dust episodes in cool supergiants}
+
+Luminous cool stars produce mid-IR brightening and optical dimming without merging. Betelgeuse dimmed in 2019--2020 when dust formed after a mass ejection \citep{Montarges2021}, and the hypergiant RW~Cep showed a similar dust-driven dimming \citep{Anugu2023}. The yellow hypergiant $\rho$~Cas went through an outburst with enhanced mass loss in 2000--2001 \citep{Lobel2003}, and M33~Var~A has stayed in a dusty, obscured state for decades \citep{Humphreys2006}. \citet{MacLeod2022} predict that 30--50 per cent of coalescences of roughly solar-mass stars are dusty and bright mainly in the IR, falling to nearly zero above $8\,M_\odot$. Section~\ref{sec:discussion} compares these two families of events with the light curve found here.
+
+\section{Data and method} \label{sec:data}
+
+Figure~\ref{fig:pipeline} summarises the search.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\columnwidth]{../figures/pipeline_flowchart.pdf}
+\caption{Steps of the search, with the number of detections and sources at each stage. Counts are those of the drift-corrected run. The five survivors are the AT~2025abao progenitor, three background AGN rejected with Gaia DR3 classification, X-ray counterparts and W1$-$W2 colour, and the red supergiant J0046.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{NEOWISE-R single-exposure photometry}
+
+We used the NEOWISE-R single-exposure (L1b) source table \citep{Mainzer2011,Mainzer2014,NEOWISEdata} from the HEALPix-partitioned Parquet copy that IRSA hosts on Amazon S3, read in place without download of the full table. We kept detections from 2013 December to 2024 August inside an ellipse centred on M31 ($\alpha=10\fdg6847$, $\delta=41\fdg2690$) with position angle $38^\circ$ and semi-axes $1\fdg7\times0\fdg6$. We required an association with an AllWISE source \citep{Wright2010,AllWISEdata} within $2''$, so that detections could be grouped by source, and applied the standard quality cuts: \texttt{qual\_frame}$>0$, \texttt{qi\_fact}$>0$, \texttt{saa\_sep}$>0$, the first two characters (W1 and W2) of \texttt{moon\_masked} and \texttt{cc\_flags} equal to \texttt{'00'}, \texttt{na}$=0$ and \texttt{nb}$\le2$. This left 7,038,267 detections.
+
+WISE scans each point on the sky for a few days every six months. We grouped the detections of each source and band into visits, starting a new visit after any gap longer than 100\,d, and kept visits with at least three detections. The visit magnitude is the median of the detections, with an uncertainty of $1.2533\,\sigma/\sqrt{n}$ (the error of a median), floored at 0.01\,mag. A total of 38,687 sources have visit light curves, and 20,311 have at least 14 visits in both W1 and W2.
+
+\subsection{Metrics and selection}
+
+For each source and band we computed over the NEOWISE visits: the slope of a weighted linear fit of magnitude against time and its uncertainty; the Spearman rank correlation $\rho$ between magnitude and time; the change $\Delta$, defined as the median of the last four visits minus the median of the first four (negative means brighter); and the rms of the residuals about the linear fit. A source is a slow riser if, in both W1 and W2, it has at least 14 visits, $\Delta\le-0.3$\,mag, a slope at least $5\sigma$ below zero, $\rho\le-0.7$, and a residual rms no larger than $0.3\,|\Delta|$. The last condition rejects large-amplitude pulsators whose long-term trend is small compared with their scatter.
+
+All thresholds were set before the selection was run and were not changed afterwards. Bao, whose outburst in 2025 came after the end of NEOWISE, served as the recovery test.
+
+\subsection{Supporting data}
+
+For the candidates we retrieved: AllWISE catalogue values and variability flags; unTimely W1 and W2 coadd photometry \citep{Meisner2023}, which gives an independent light curve from time-resolved unWISE coadds together with a blending diagnostic (\texttt{fracflux}); ZTF data-release light curves in $g$, $r$ and $i$ \citep{Bellm2019,Masci2019}, which end in 2025 October, and later ZTF alert photometry through the ALeRCE broker \citep{Forster2021}; Gaia DR3 astrometry, photometry, variability results and Discrete Source Classifier (DSC) probabilities \citep{GaiaDR3,Delchambre2023,Lebzelter2023}; and archival HST six-band photometry from the Panchromatic Hubble Andromeda Treasury \citep[PHAT;][]{Dalcanton2012,Williams2014} and the Hubble Source Catalog \citep[HSCv3;][]{Whitmore2016}. We adopt a distance modulus of 24.47 for M31 \citep{McConnachie2005}.
+
+\subsection{Red supergiant comparison sample}
+
+To test how unusual a candidate RSG is, we took the M31 RSG sample of \citet{Ren2021}, with positions from SIMBAD. Of the 5,403 sample members inside our ellipse, 715 match an AllWISE source with NEOWISE metrics within $1\farcs5$, and 517 of these have at least 14 visits in both bands. This comparison covers only the WISE-bright end of the RSG population.
+
+\subsection{NEOWISE calibration drift}
+
+Before correction, the RSGs of the comparison sample had a median $\Delta W1$ of $+0.036$\,mag (fading) over the NEOWISE baseline, which pointed to a slow drift in the photometry rather than in the stars. We measured it with an ensemble of stable sources: all sources with at least 18 visits in a band, excluding stage-1 risers. Each visit was assigned a survey epoch, $\mathrm{round}[(\mathrm{MJD}-56670)/182.6]$; M31 is covered within a few days each season, so one epoch index serves the whole field. For each epoch and each 0.5\,mag bin of source median magnitude containing at least 200 sources, the offset is the median of (visit magnitude $-$ source median magnitude). We used only W1\,$\le15$ and W2\,$\le14$, where the offsets behave like a zero-point drift; fainter bins show offsets of opposite sign, as expected from detection bias near the survey limit, and were not used. The offsets range from $-0.026$ to $+0.034$\,mag in W1 and from $-0.029$ to $+0.063$\,mag in W2. They alternate between the January and July visits and are largest in the final visit (2024 July). Each visit magnitude was corrected by the offset interpolated at the source's median magnitude; sources outside the calibrated range take the nearest bin. After correction, the median $\Delta W1$ of the comparison RSGs is $+0.005$\,mag and the median $\Delta W2$ is $-0.021$\,mag; we take 0.02\,mag as the remaining systematic uncertainty on $\Delta$. The selection was rerun on the corrected visits with unchanged thresholds. All NEOWISE values quoted below are corrected; the correction is relative and does not change the absolute calibration.
+
+\section{Results} \label{sec:results}
+
+\subsection{Recovery of AT 2025abao}
+
+The AllWISE source nearest to the position of Bao is J003848.64+404608.1, at $0\farcs65$. It has 22 visits in each band and passes every selection cut, with $\Delta W1=-0.96$\,mag, $\Delta W2=-0.97$\,mag, $\rho=-0.94$ and $-0.93$, and residual rms of 0.16 and 0.13\,mag in W1 and W2 (Figure~\ref{fig:bao}). The search therefore recovers the one known decade-long IR precursor in M31 without prior knowledge of its position. The size of the rise is similar to the roughly 1\,mag over a decade reported by \citet{Karambelkar2025}.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/AT2025abao_full.png}
+\caption{Archival light curves of the AT~2025abao progenitor. Top: W1 (blue) and W2 (red) visit medians from AllWISE (open circles) and drift-corrected NEOWISE (filled), with unTimely coadd photometry (open squares). Bottom: ZTF data-release photometry in $g$, $r$ and $i$; the last points show the start of the 2025 October outburst.}
+\label{fig:bao}
+\end{figure*}
+
+\subsection{The five survivors}
+
+Five of the 20,311 sources pass the selection on the corrected photometry; three of them also pass on the uncorrected photometry (Bao, J0046 and WISEA J004216.11+401935.9). The first is Bao. Three are background AGN seen through the M31 disk, and all three have W1$-$W2\,$\ge0.8$, the colour criterion of \citet{Stern2012}. WISEA J004216.11+401935.9 (W1$-$W2\,$=0.85$) and WISEA J004052.61+413227.6 (1.04) are classified as quasars by the Gaia DR3 DSC \citep{Delchambre2023}, the latter with an X-ray counterpart in SIMBAD. WISEA J003840.83+404447.0 (0.87) lies $0\farcs9$ from the hard X-ray source XMMM31~J003840.7+404447 \citep[][listed in SIMBAD under the older ROSAT name RX~J003846.8+404437]{Stiele2011}; its Gaia counterpart is faint and blue ($G=20.0$, $G_{\rm BP}-G_{\rm RP}=0.73$), and we treat it as a probable AGN. They are not discussed further. The fifth source is J0046.
+
+WISEA J004648.83+420418.2 (hereafter J0046) lies at $\alpha=00^{\rm h}46^{\rm m}48\fs83$, $\delta=+42^\circ04'18\farcs2$. Its Gaia DR3 counterpart (source 375318156704165760) has $G=18.08$, $G_{\rm BP}-G_{\rm RP}=3.40$, parallax $0.021\pm0.16$\,mas, RUWE 1.04 and a DSC star probability of 1.0, consistent with a distant, astrometrically well-behaved point source. In SIMBAD it is 2MASS J00464882+4204181 = LGGS J004648.83+420418.4, listed as a long-period variable and RSG candidate.
+
+\subsection{The light curve of J0046}
+
+Figure~\ref{fig:cand} shows the WISE and ZTF light curves.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/WISEA_J004648.83+420418.2_full.png}
+\caption{Light curves of WISEA J004648.83+420418.2. Top: W1 (blue) and W2 (red) visit medians from AllWISE (open circles) and drift-corrected NEOWISE (filled), and unTimely coadds (open squares). Bottom: ZTF data-release photometry in $g$, $r$ and $i$, and ZTF alert photometry in $r$ from ALeRCE after the end of the data release (diamonds).}
+\label{fig:cand}
+\end{figure*}
+
+In the mid-IR, the visit medians rose from W1 $=12.95$ and W2 $=12.85$ in 2014 January to W1 $=12.24$ and W2 $=12.08$ in 2020 July, a rise of 0.71 and 0.77\,mag. The rise is smooth. Over the full NEOWISE baseline $\Delta W1=-0.56$\,mag and $\Delta W2=-0.75$\,mag, with $\rho=-0.73$ and $-0.97$, and the W1 residual rms is 0.14\,mag. unTimely photometry, which has its own calibration, agrees with the corrected NEOWISE visit medians to within 0.034\,mag (median difference 0.004\,mag, 28 visits), and its \texttt{fracflux} of 0.97--0.99 indicates that little of the flux within the PSF comes from other unWISE-detected sources. Fainter, unresolved neighbours cannot be excluded at the $6''$ resolution of WISE. After 2020, W2 stayed near 12.0 while W1 faded slowly, to 12.43 in 2023 December and 12.36 in 2024 July. The colour W1$-$W2 was 0.13--0.22\,mag in 2015--2020 and 0.36--0.38\,mag in 2023--2024. At the M31 distance the 2020 W1 level corresponds to $M_{W1}\approx-12.2$, before extinction correction.
+
+The star was already variable before NEOWISE: its AllWISE variability flag is 740n, meaning W1 was flagged as variable in 2010.
+
+In the optical, ZTF $r$ was near 18.2 from 2018 to 2021 and $i$ near 16.6. During 2022--2024 the star faded to $r\approx19.6$ (a drop of 1.4\,mag) and $i\approx17.5$ (about 0.9\,mag). In 2025 it recovered to $r=17.9$, about 0.4\,mag brighter than in 2018--2021, and ALeRCE alert photometry shows the same level in 2026 May. This corresponds to $M_r\approx-6.6$ before extinction correction. The fade is larger in $r$ than in $i$, as expected for extinction by new dust in the line of sight, and the dip overlaps the W1$-$W2 reddening.
+
+ALeRCE labels the two ZTF objects at this position (ZTF18adnrvda and ZTF18abvryqm) as LPV (periodic classifier), Stochastic (top level) and AGN (stamp classifier). These are automatic labels. We found no Transient Name Server report, Gaia Science Alert or Astronomer's Telegram for the star.
+
+\subsection{Prior properties}
+
+J0046 appears in several catalogues of M31 RSGs. \citet{Massey2009} selected it photometrically ($V=19.28$, $V-K=6.07$), without a spectrum. \citet{Gordon2016} list it as a candidate RSG with $A_V=1.1$, $M_{\rm bol}=-8.8$, $\log L/L_\odot=5.405$ and $T_{\rm eff}\approx3530$\,K, and place it in the highest rank of their RSGs with evidence for circumstellar dust, with a total dust-derived mass lost of $(3.0\pm0.38)\times10^{-3}\,M_\odot$. Their WISE magnitudes (W1 $=12.9$, W2 $=12.8$) are single AllWISE-era values. \citet{Ren2019} analysed its iPTF $R$-band light curve from 2009 to 2015 and found an amplitude of 0.387\,mag, which they classified as no significant variation. \citet{Ren2020} derived $L=166{,}387\,L_\odot$, $M=20.2\,M_\odot$, $T_{\rm eff}=3388$\,K and $R=1186\,R_\odot$, and a granulation amplitude $\sigma=153$\,mmag, compared with a median of 64\,mmag for their M31 sample; 30 of their 359 M31 stars have $\sigma\ge153$\,mmag. \citet{Wang2021} fit its spectral energy distribution with a dust mass-loss model and obtained $\dot M=1.56\times10^{-4}\,M_\odot$\,yr$^{-1}$, an inner dust temperature of 1050\,K and silicate dust. Only 45 of their 1733 M31 RSGs have a rate this high or higher; the median is $2.66\times10^{-6}\,M_\odot$\,yr$^{-1}$. Gaia DR3 classifies it as a long-period variable \citep{Lebzelter2023} with a period of $598\pm143$\,d and a $G$ amplitude of 0.225\,mag from 37 epochs between 2014 July and 2017 May. In 2012 December PHAT Brick~20 observations \citep{Dalcanton2012,Williams2014} it is a single point source ($0\farcs05$ from the Gaia position; HSCv3 concentration index 1.29, \citealt{Whitmore2016}) with Vega magnitudes $\mathrm{F336W}=25.24$, $\mathrm{F475W}=21.18$, $\mathrm{F814W}=16.87$, $\mathrm{F110W}=15.25$ and $\mathrm{F160W}=14.22$, and no detection in F275W.
+
+No spectrum or spectral type exists in any source we checked. All published variability data end in 2017 or earlier, so the 2014--2020 mid-IR rise, the 2022--2024 optical dip and the 2025 recovery have not been reported before as far as our search of the literature and transient archives can tell. The dusty, high mass-loss character of the star was already known.
+
+\subsection{Comparison with other M31 red supergiants}
+
+Figure~\ref{fig:rsg} compares J0046 with the 517 RSGs of the comparison sample. Their typical change over the NEOWISE baseline is small: the median $|\Delta W1|$ is 0.045\,mag and the 95th percentile 0.164\,mag; for W2 the values are 0.077 and 0.241\,mag. J0046 is the only one of the 517 that brightened by at least 0.5\,mag in both bands, and the only one to pass the slow-riser selection. The RSG with the next-largest combined brightening, J004450.88+412924.4, changed by $-0.31$ and $-0.45$\,mag in W1 and W2. No RSG faded by at least 0.5\,mag in both bands with $\rho\ge+0.7$ in both, so the rise of J0046 is not one tail of a symmetric distribution of slow trends. Within this sample, a decade-long mid-IR rise of this size is rare. The sample is limited to the 517 RSGs that are bright and isolated enough for a clean AllWISE match.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/rsg_comparison.png}
+\caption{Left: W1 against W2 change over 2014--2024 for 517 M31 RSGs from \citet{Ren2021} with at least 14 NEOWISE visits in both bands (grey), and J0046 (star). Negative values mean brightening. Right: W1 change against the Spearman correlation of W1 magnitude with time. NEOWISE values are drift-corrected.}
+\label{fig:rsg}
+\end{figure*}
+
+
+\subsection{Dust temperature, SED and optical colours of J0046}
+\label{sec:physics}
+
+We converted the 22 drift-corrected NEOWISE visit medians of J0046 to flux densities with the WISE Vega zero points and isophotal wavelengths \citep{Jarrett2011,Cutri2012WISEsup}, and solved for a single blackbody colour temperature from the W1/W2 flux ratio and an emitting radius from the W2 flux at 783\,kpc ($\mu=24.47$; \citealt{McConnachie2005}). Errors come from 4,000 Monte Carlo draws of the visit errors; the 3\% distance error is common to all epochs and not included. Iterating the blackbody colour corrections changes $T$ by less than 1\%. A single blackbody is a model, and a crude one for an RSG, so the numbers describe the colour, not a physical surface.
+
+Until 2020 the mid-IR is dominated by the star. In 2014 the colour temperature was $3710\pm310$\,K and the radius $5.6\pm0.4$\,au, close to the stellar values of \citet{Ren2020} ($T_{\rm eff}=3388$\,K, $R=5.52$\,au). A blackbody photosphere with those parameters supplies 74\% of the W1 flux and 79\% of the W2 flux in 2014 (63--108\% for the parameters of \citealt{Wang2021} and \citealt{Gordon2016}). Between 2014 and 2020.6 the per-visit colour temperature scattered between 2860 and 4790\,K (median 3510\,K) with no significant trend ($+31\pm63$\,K\,yr$^{-1}$), while the radius grew by $0.48\pm0.11$\,au\,yr$^{-1}$, reaching $3640\pm200$\,K and $8.1\pm0.4$\,au in 2019.5--2020.6. W1$-$W2 stayed between 0.10 and 0.22\,mag. Taken at face value, the 0.7\,mag rise is an increase in emitting area at nearly constant colour. We do not think it can be read this way. Dust cannot exist at 3000--3700\,K, and adding dust emission at 800--1500\,K equal to the photospheric W2 flux would redden W1$-$W2 from 0.17 (a 3388\,K blackbody) to 0.34--0.57\,mag, which is not observed. A photosphere that doubled its area at fixed temperature would have brightened by a similar amount in the optical; ZTF $r$ was flat to about 0.2\,mag over 2018--2021 while W1 rose by 0.2\,mag, and Gaia DR3 shows a 0.74\,mag range in $G$ over 2014.6--2017.4 that is dominated by the 598\,d pulsation rather than a sustained rise. In cool supergiants, W2 is also depressed by the CO fundamental band at 4.6\,$\mu$m, so the W1/W2 colour temperature is not a reliable photospheric temperature. The physical origin of the 2014--2020 rise therefore remains open; a spectrum covering the CO band and the near-IR would test it. After 2020.6 the behaviour changed: the temperature fell by $235\pm42$\,K\,yr$^{-1}$ and the radius grew by $1.33\pm0.23$\,au\,yr$^{-1}$. In 2023--2024 the colour temperature was $1940\pm50$\,K and the radius $14.7\pm0.5$\,au. After subtracting the model photosphere, the excess has $T=1530\pm50$\,K and $R=15.0\pm0.7$\,au, 2.7 times the stellar radius (Figure~\ref{fig:dustT}). That is a temperature at which silicate and oxide grains can condense, and a radius at which dust forms in RSG winds.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{../figures/j0046_dust_temperature.png}
+\caption{Single-blackbody models fitted to the NEOWISE W1/W2 photometry of J0046. Top: W1$-$W2 colour. Middle: colour temperature without (circles) and after (squares) subtracting a model photosphere ($T_{\rm eff}=3388$\,K, $R=1186\,R_\odot$; \citealt{Ren2020}). Bottom: blackbody radius at 783\,kpc; the dotted line is the stellar radius. Open circles are AllWISE-era values, not drift-corrected.}
+\label{fig:dustT}
+\end{figure}
+
+The archival SED (2MASS 1998, AllWISE 2010, Gaia DR3 2014--2017; \citealt{Skrutskie2006,Riello2021}) shows that the star was already dusty before the rise (Figure~\ref{fig:sed}). Against the same model photosphere reddened by $A_V=1.1$ \citep{Gordon2016} with the extinction curve of \citet{Gordon2023}, W3 is 13 times and W4 61 times the photosphere, excesses of 2.8 and 4.5\,mag. A blackbody through the W3 and W4 excess gives $T=265^{+41}_{-33}$\,K and $R=300^{+110}_{-80}$\,au, about 11\% of the stellar luminosity. With two bands and two parameters this is an exact solution, not a fit, and we show it only as an illustration of cool dust at hundreds of au, left by earlier mass loss.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{../figures/j0046_sed.png}
+\caption{Archival SED of J0046 (2MASS, AllWISE, Gaia DR3; epochs differ) with a model photosphere (3388\,K blackbody, $A_V=1.1$) and an illustrative 265\,K blackbody through the W3 and W4 excess. Both curves are models.}
+\label{fig:sed}
+\end{figure}
+
+The optical dip is chromatic (Figure~\ref{fig:colours}). From ZTF data-release photometry (catflags $=0$, 30-day bins; \citealt{Masci2019}), the 2023 season was $1.34\pm0.04$\,mag fainter in $r$ and $0.83\pm0.03$\,mag fainter in $i$ than the 2018--2021 baseline; in $g$ the single detection in the minimum gives a lower limit of 0.69\,mag. In bins with both $r$ and $i$, $\Delta r=1.47\pm0.06$ and $\Delta i=0.83\pm0.03$, a ratio of 1.78, and a bisector fit of $i$ against $r$ over all 34 paired bins gives $\Delta r/\Delta i=1.75\pm0.04$. Errors come from bootstrap resampling of the bins and so include the 598\,d pulsation \citep{Lebzelter2023}. Grey extinction (ratio 1.00) is excluded. Interstellar dust with $R_V=3.1$ predicts 1.35--1.39 for the laws of \citet{Cardelli1989} and \citet{Fitzpatrick1999}, and no \citet{Cardelli1989} curve with $1\le R_V\le6$ reaches 1.78. A cooler blackbody at fixed radius (3388 to 2806\,K) gives 1.21 and at fixed luminosity (3388 to 2375\,K) gives 1.56. No single simple model fits. The ratio is consistent with dust whose extinction curve is steeper than the interstellar one, with cooling of the photosphere, which in a real RSG also deepens the TiO bands, or with both. The $g$ band changed less than either model predicts ($dg/dr=0.87\pm0.08$, or $\Delta g\approx1.3$\,mag against the predicted 1.9--2.4\,mag). Archival PHAT photometry rules out a bright blue companion within the ZTF PSF: no good-quality star lies within $0\farcs78$, the brightest within $2''$ has $\mathrm{F475W}=24.12$, and the $2''$-FWHM PSF-weighted sum of all 38 neighbours within $2''$ is $\mathrm{F475W}=23.92$\,mag, or 8\% of J0046's 2012 $\mathrm{F475W}=21.18$ flux (about 5\% of its 2018--2021 ZTF $g=20.55$ baseline). At a 2\,mag fade those faint neighbours flatten $\Delta g$ by 0.3--0.45\,mag, less than the observed shortfall. The main cause is censoring at the ZTF $g$ detection limit (median 21.44\,mag), which cuts off the expected $g\approx22.5$ minimum so that only bright pulsation phases and upward noise are catalogued; ZTF forced photometry can test the minimum directly.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/j0046_colours.png}
+\caption{ZTF colours of J0046 (catflags $=0$, 30-day bins). Left: $g$, $r$ and $i$ light curves, $g-r$ and $r-i$; shaded bands mark the baseline, minimum and recovery seasons. Right: $r$ against $r-i$ and against $g-r$, coloured by year. Arrows show model vectors for interstellar extinction (CCM89, $R_V=3.1$, $A_V=1.8$) and for a cooling 3388 to 2806\,K blackbody at fixed radius.}
+\label{fig:colours}
+\end{figure*}
+
+The dip and the mid-IR change happened in the same years. Between 2019.5--2020.6 and 2023--2024 the colour temperature fell by about 1700\,K and the photosphere-subtracted radius grew from 6.0 to 15.0\,au, while W2 stayed within 0.1\,mag of 12.04. In the 2025 season the star was $0.41\pm0.04$\,mag brighter in $r$ and $0.38\pm0.07$\,mag brighter in $g$ than the baseline, with $g-r$ unchanged ($+0.01\pm0.05$\,mag). The recovery is colourless in $g-r$. The $i$-band and NEOWISE data end in 2024, so $r-i$ and W1$-$W2 after the recovery are not known; the last W1$-$W2 value, 0.36, was still redder than the 0.17 of 2015--2020.
+
+\subsection{Completeness and false positives}
+\label{sec:completeness}
+
+We measured the completeness of the selection by adding model brightenings to the real drift-corrected light curves of sources that do not pass, and re-running the selection unchanged. Hosts were drawn from sources with at least 14 visits in both bands, in six bins of W1 from 8 to 16\,mag, up to 400 per bin (376 in the brightest bin; random seed 20261206). The model offset is zero before $t_{\rm start}$, falls linearly by $A$ over $D$ years, and stays flat after $t_{\rm end}$. In one family the rise ends at the last NEOWISE visit (2024.57); in the other it ends in 2020.5 and is followed by a plateau, the shape of J0046. The grid covers $A=0.1$--1.0\,mag in W1 and $D=2$--10\,yr, with the W2 amplitude equal to, or 1.3 times, the W1 amplitude. Recomputing the metrics of all 20,311 sources reproduced the catalogue values to $3\times10^{-14}$ and returned the same five survivors.
+
+For rises of 6--10\,yr that end at the last visit, half of the injected events are recovered at $A\approx0.35$--0.38\,mag for hosts with W1\,$<14$ (Figure~\ref{fig:complete}). The 90\% level is 0.39--0.40\,mag for W1\,$<12$ and 0.58--0.81\,mag for W1\,$=12$--14. At W1\,$=14$--15 the 50\% level is 0.47--0.60\,mag and 90\% is reached only near 1\,mag; at W1\,$=15$--16, 50\% needs 0.63--0.79\,mag and 90\% is not reached. The floor near 0.35\,mag follows from the cut $\Delta\le-0.3$\,mag, since $\Delta$ compares the first and last four visits and so measures about 0.9 of a ramp that spans the window. Rises of 2\,yr still under way at the last visit were not recovered at any amplitude or brightness, because they change only about 4 of 21 visits and $|\rho|$ stays below 0.7. For J0046-like ramps ending in 2020 at W1\,$=12$--13, the 50\% level is 0.35, 0.35, 0.36, 0.46 and 0.62\,mag for $D=2$, 4, 6, 8 and 10\,yr; long ramps that start before 2014 show only part of their amplitude in the NEOWISE window. A source of J0046's brightness and amplitude lies where 80--88\% of such ramps with $D\le6$\,yr are recovered.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{../figures/completeness.png}
+\caption{Recovered fraction of model linear brightenings added to real NEOWISE light curves of M31 sources, as a function of W1 amplitude, for host brightness bins (columns) and rise durations (lines). Top: rises ending at the last NEOWISE visit. Bottom: rises ending in 2020.5 followed by a plateau. The injected signals are models; the light curves and their errors are real.}
+\label{fig:complete}
+\end{figure*}
+
+Two null tests measure how many monotonic trends the cuts let through. With the magnitude sequences of all 20,311 sources reversed in time, 4 sources pass; applying the mirrored cuts for slow faders to the real data, 3 pass, all of them among the 4. Fading and brightening trends therefore pass at similar rates, about $2\times10^{-4}$ per source, and every pass comes from a real trend of at least 0.3\,mag in both bands rather than from noise. We have not vetted the faders.
+
+The search cannot recover the other two recent M31 LRNe. Neither M31-LRN-2015 nor AT~2019zhd has an AllWISE source within $2''$. AT~2019zhd was detected by NEOWISE only after its optical peak, between 2020 July and 2022 July. M31-LRN-2015 was detected from the January 2015 visit that coincided with the outburst; it was not detected in the only two earlier visits, in 2014. The injection test also does not model source detection, blending or the association with AllWISE, so it measures the completeness of the light-curve cuts for sources already in the catalogue, not for faint progenitors.
+
+\section{Discussion} \label{sec:discussion}
+
+\subsection{Episodic dust formation in a red supergiant}
+
+J0046 is a luminous, cool, dusty star with a high mass-loss rate. Stars of this kind are known to form dust in episodes. The Great Dimming of Betelgeuse was caused by a dust cloud formed after a mass ejection \citep{Montarges2021}. The hypergiant RW~Cep went through a deep optical dimming that interferometric imaging traced to dust \citep{Anugu2023}. The yellow hypergiant $\rho$~Cas lost mass in an outburst in 2000--2001 \citep{Lobel2003}, and M33~Var~A has been in an obscured, dusty state for decades \citep{Humphreys2006}.
+
+The sequence seen in J0046 fits this picture in outline, and the colour analysis (Section~\ref{sec:physics}) adds detail. From 2014 to 2020 the W1$-$W2 colour stayed close to that of the photosphere while the mid-IR flux doubled, a rise whose mechanism remains open (Section~\ref{sec:physics}). From 2020 onward the mid-IR excess cooled to about 1500\,K and its radius doubled to about 15\,au, the behaviour expected of new dust condensing near the star and moving outward. In the same years the optical light dropped by 1.3--1.5\,mag in $r$, with $\Delta r/\Delta i\approx1.8$. Circumstellar dust made of small grains has a steeper optical extinction curve than interstellar dust, so a ratio above the interstellar value is not by itself a problem for this reading, although photospheric cooling can give part of it. The colourless recovery in 2025 is what one would expect if the dust moved out of the line of sight or thinned, and the brighter level after the recovery could reflect a change in the photosphere or in the covering geometry. The cool 265\,K component in the archival W3 and W4 data shows that the star had built up dust at hundreds of au before 2010, so dust formation is not new for this star. Because such episodes are far more common than mergers of massive stars, this is the explanation to rule out first. It requires a phase of increased mass loss long enough to drive a monotonic six-year rise, which none of the other 516 comparison RSGs shows.
+
+\subsection{Pre-common-envelope mass loss}
+
+The alternative is that J0046 is a massive binary in which mass transfer or loss through the outer Lagrange point has begun. In such a system an equatorial outflow forms dust, the mid-IR rises, and the optical light can be obscured when dust lies in the line of sight. V1309~Sco is the clearest example: after years of brightening, its optical light declined shortly before the 2008 merger, which \citet{Tylenda2011} attribute to obscuration by matter lost from the system. Pre-outburst brightening was also seen in M101~OT2015-1, whose progenitor was an $18\,M_\odot$ yellow supergiant \citep{Blagorodnova2017}, and binary models for AT~2018bwo predict a decade of high-rate stable mass transfer before the dynamical phase \citep{Blagorodnova2021}. Bao's precursor shows that a decade-long mid-IR rise can precede an LRN \citep{Karambelkar2025}.
+
+There are differences. Bao's progenitor was an AGB star of about $7\,M_\odot$; J0046 has $\log L/L_\odot\approx5.1$--5.4 \citep{Gordon2016,Ren2020,Wang2021} and an estimated mass of $20\,M_\odot$ \citep{Ren2020}. The known LRN progenitors with comparable luminosity are yellow, not red, supergiants. \citet{MacLeod2022} predict that the fraction of coalescence transients that are dusty and IR-dominated falls towards zero above about $8\,M_\odot$, which would make an IR-only precursor of a massive RSG merger less likely, although this prediction concerns the transient rather than the precursor phase. In addition, the optical recovery in 2025 to a level brighter than before the dip is not an obvious feature of the precursors listed above. The data do not favour a merger precursor over a mass-loss episode of a single RSG. We present J0046 as a candidate that deserves follow-up.
+
+Other classes of IR-bright transients have dusty, variable progenitors. The progenitor of the intermediate-luminosity red transient AT~2019abn brightened in Spitzer [4.5] for years before its outburst \citep{Jencson2019}, and the dusty supergiant M31-2014-DS1 brightened in the mid-IR before fading from view \citep{De2024}, an event \citet{Beasor2026} argue could be a merger. An IR rise alone does not identify the outcome.
+
+\subsection{Tests}
+
+An optical spectrum would give the spectral type, which no catalogue lists, and show whether the star has emission lines, P~Cygni profiles or unusual TiO strength, as expected for an outflow or a binary interaction. At $r\approx18$ this is possible on a 2--4\,m telescope. Repeated spectra could detect radial-velocity changes from a companion.
+
+Archival 2012 HST imaging from PHAT Brick~20 \citep{Dalcanton2012,Williams2014} fixes the pre-rise baseline at $0\farcs1$ resolution ($\mathrm{F475W}=21.18$, $\mathrm{F814W}=16.87$) and shows no resolved blue companion or bright blend within $2''$. A new HST epoch in the same filters would measure the net optical and ultraviolet change since 2012 free of ground-based crowding.
+
+JWST mid-IR spectroscopy would measure the dust temperature, the silicate feature and the total dust mass, and compare them with the pre-episode dust content estimated by \citet{Gordon2016} and \citet{Wang2021}. A dust mass that has increased by much more than an RSG wind can supply over a decade would point to an unusual mass-loss event. Continued optical and near-IR monitoring would test whether the star brightens toward an outburst or returns to its earlier state.
+
+\subsection{Implications for the precursor rate}
+
+Among the 20,311 M31 sources with enough NEOWISE visits, only Bao and J0046 pass our slow-riser selection and are not background quasars. M31 has hosted three LRNe since NEOWISE-R began: M31-LRN-2015, AT~2019zhd and Bao. Only Bao had a decade-long IR precursor. The precursors of the other two were optical rises lasting about 2\,yr \citep{Blagorodnova2020} and about 5 months \citep{Pastorello2021}, too short for a selection built on 14 or more six-month visits. The progenitor of M31-LRN-2015 had $L\approx680\,L_\odot$ \citep{Blagorodnova2020}, probably too faint for NEOWISE in the M31 disk. So one of the three LRNe of the past decade had a precursor that this search can detect. Any LRN due in M31 in the coming years with a Bao-like precursor would also have been rising during NEOWISE, and the search finds at most one such source, J0046. This is consistent with IR-detectable precursors being rare, a few per decade in M31 at most, and not with a long mid-IR rise preceding most LRNe.
+
+We do not turn this into a rate, but the completeness tests (Section~\ref{sec:completeness}) set what the search could have seen. For catalogued sources brighter than W1\,$\approx14$, a rise of at least 0.4\,mag lasting 6--10\,yr is recovered in more than half of the trials, and a Bao-like rise of about 1\,mag in most of them. The search is blind to rises shorter than about 4\,yr still under way in 2024, to progenitors without an AllWISE counterpart, and to most hosts fainter than W1\,$\approx15$. The two other M31 LRNe of the past decade fall in these classes. The comparison with the volumetric rate of \citet{Karambelkar2023} is also indirect: their rate applies to $-16<M_r<-11$, brighter than Bao, and their luminosity function, $dN/dL\propto L^{-2.5\pm0.3}$, implies that fainter events are more common. A scaling of the volumetric rate to M31 and an extension of the search to M33 and to the full unTimely baseline are needed before a precursor rate can be compared with an LRN rate.
+
+\section{Conclusions} \label{sec:conclusions}
+
+We searched 20,311 M31 sources in NEOWISE-R single-exposure photometry for slow, monotonic mid-IR brightening in W1 and W2, using thresholds fixed before the search and a per-visit correction for NEOWISE zero-point drift. Five sources passed. One is the progenitor of the 2025 LRN AT~2025abao, recovered blind. Three are background AGN. The fifth, WISEA J004648.83+420418.2, is a known dusty M31 red supergiant with one of the highest mass-loss rates in the galaxy. It brightened by 0.7--0.8\,mag in W1 and W2 from 2014 to 2020, reddened in W1$-$W2 afterwards, faded by 1.4\,mag in $r$ and about 0.9\,mag in $i$ in 2022--2024, and recovered in 2025. It is the only one of 517 comparable M31 RSGs with a rise of $\ge0.5$\,mag in both bands. The light curve fits a dust-formation episode in a high mass-loss RSG; pre-common-envelope mass loss in a massive binary is a less likely alternative that current data cannot exclude. Optical spectroscopy, new HST imaging and JWST mid-IR spectroscopy can decide between them.
+
+\begin{acknowledgments}
+This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, funded by the National Aeronautics and Space Administration, and from the Near-Earth Object Wide-field Infrared Survey Explorer (NEOWISE), which is a joint project of the Jet Propulsion Laboratory/California Institute of Technology and the University of Arizona, funded by NASA. This research used the NASA/IPAC Infrared Science Archive, which is funded by NASA and operated by the California Institute of Technology. Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project, supported by the National Science Foundation and a collaboration including partner institutions. This work used the ALeRCE alert broker. This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC), funded by national institutions participating in the Gaia Multilateral Agreement. This research has made use of the SIMBAD database and the VizieR catalogue access tool (CDS, Strasbourg), through the mirror at the Center for Astrophysics, and of the NASA/IPAC Extragalactic Database. Some of the data presented in this paper were obtained from the Mikulski Archive for Space Telescopes (MAST) at the Space Telescope Science Institute, based on observations with the NASA/ESA Hubble Space Telescope, and from observations obtained with XMM-Newton, an ESA science mission.
+
+AI tools were used to improve the writing and check the code. The author verified all results and takes responsibility for the content.
+\end{acknowledgments}
+
+\facilities{WISE, NEOWISE, IRSA, PO:1.2m, Gaia, HST, XMM}
+
+\software{Astropy \citep{Astropy2022}, NumPy, pandas, SciPy, PyArrow, Matplotlib}
+
+\section*{Data availability}
+
+All data used here are public. NEOWISE-R single-exposure photometry \citep{NEOWISEdata} and the AllWISE catalogue \citep{AllWISEdata} are available from IRSA, including the Parquet copy on Amazon S3. unTimely photometry \citep{Meisner2023}, ZTF data releases (IRSA) and ZTF alerts (ALeRCE) are public, Gaia DR3 is available from the ESA Gaia archive, and PHAT photometry \citep{Williams2014} and the Hubble Source Catalog \citep{Whitmore2016} are available from VizieR and MAST. The selection scripts, drift offsets, source metrics and candidate light curves are available at \url{https://github.com/AnandKrishnaPV/m31-merger-precursors}.
+
+\bibliographystyle{aasjournal}
+\bibliography{refs}
+
+\end{document}

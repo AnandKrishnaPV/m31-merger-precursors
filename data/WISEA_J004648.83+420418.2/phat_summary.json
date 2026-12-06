@@ -1,0 +1,104 @@
+{
+  "query_center_gaia_dr3": {
+    "ra": 11.70346019668,
+    "dec": 42.07170797084,
+    "radius_arcsec": 3.0
+  },
+  "psf_fwhm_arcsec": 2.0,
+  "phat_primary_match": {
+    "sep_arcsec": 0.054,
+    "RAJ2000": 11.7034411708,
+    "DEJ2000": 42.0717130694,
+    "bands": {
+      "F275W": {
+        "vega_mag": 27.673,
+        "snr": 0.4,
+        "gst": "F"
+      },
+      "F336W": {
+        "vega_mag": 25.236,
+        "snr": 7.7,
+        "gst": "T"
+      },
+      "F475W": {
+        "vega_mag": 21.183,
+        "snr": 371.2,
+        "gst": "T"
+      },
+      "F814W": {
+        "vega_mag": 16.873,
+        "snr": 172.9,
+        "gst": "T"
+      },
+      "F110W": {
+        "vega_mag": 15.248,
+        "snr": 3393.9,
+        "gst": "T"
+      },
+      "F160W": {
+        "vega_mag": 14.221,
+        "snr": 4222.1,
+        "gst": "T"
+      }
+    }
+  },
+  "hsc_v3_primary_match": {
+    "MatchID": 5113671,
+    "sep_arcsec": 0.015616551544012744,
+    "CI": 1.2858976487108271,
+    "A_F475W": 21.243099212646484,
+    "A_F814W": 17.783599853515625,
+    "W3_F110W": 16.154199600219727,
+    "W3_F160W": 15.881999969482422
+  },
+  "neighbours_gst_0p1_to_2p0_arcsec": {
+    "F275W": {
+      "n_gst_within_2arcsec": 1,
+      "min_sep_arcsec": 1.758,
+      "brightest_mag": 24.968,
+      "unweighted_sum_mag_2arcsec": 24.968000000000004,
+      "psf_weighted_sum_mag_2arcsec": 27.293881168737006,
+      "psf_weighted_flux_fraction_of_j0046": 1.4179063011253334
+    },
+    "F336W": {
+      "n_gst_within_2arcsec": 1,
+      "min_sep_arcsec": 1.474,
+      "brightest_mag": 24.379,
+      "unweighted_sum_mag_2arcsec": 24.379000000000005,
+      "psf_weighted_sum_mag_2arcsec": 26.014101617105112,
+      "psf_weighted_flux_fraction_of_j0046": 0.48838166726999377
+    },
+    "F475W": {
+      "n_gst_within_2arcsec": 38,
+      "min_sep_arcsec": 0.779,
+      "brightest_mag": 24.117,
+      "unweighted_sum_mag_2arcsec": 22.16058050938434,
+      "psf_weighted_sum_mag_2arcsec": 23.92173946147022,
+      "psf_weighted_flux_fraction_of_j0046": 0.08026093512377842
+    },
+    "F814W": {
+      "n_gst_within_2arcsec": 39,
+      "min_sep_arcsec": 0.974,
+      "brightest_mag": 21.053,
+      "unweighted_sum_mag_2arcsec": 20.067271971224994,
+      "psf_weighted_sum_mag_2arcsec": 21.88813890234162,
+      "psf_weighted_flux_fraction_of_j0046": 0.00986153315234961
+    },
+    "F110W": {
+      "n_gst_within_2arcsec": 73,
+      "min_sep_arcsec": 0.27,
+      "brightest_mag": 19.996,
+      "unweighted_sum_mag_2arcsec": 18.60777598946695,
+      "psf_weighted_sum_mag_2arcsec": 19.71434886147059,
+      "psf_weighted_flux_fraction_of_j0046": 0.016347842894298362
+    },
+    "F160W": {
+      "n_gst_within_2arcsec": 78,
+      "min_sep_arcsec": 0.246,
+      "brightest_mag": 18.223,
+      "unweighted_sum_mag_2arcsec": 17.065949537972934,
+      "psf_weighted_sum_mag_2arcsec": 17.684639894945157,
+      "psf_weighted_flux_fraction_of_j0046": 0.04116650923501923
+    }
+  }
+}
